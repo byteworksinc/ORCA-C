@@ -715,3 +715,7 @@ In ORCA/C, the floating-point control modes include the rounding direction, roun
 19. In certain circumstances, the result type of a ++ or -- operator applied to a pointer was computed incorrectly.  This could occur if the size of the pointed-to type was 64k or larger, or for any pointer if null pointer dereference checking (#pragma debug bit 5) was enabled.  This could lead to either spurious errors or incorrect code generation if the ++ or -- operation was used as part of a larger expression.
 
 (Steve Magoun)
+
+20. If a global or static variable was initialized with an expression designating the address of an array element or struct/union member, and either the variable being initialized had type _Bool or the address expression had type _Bool*, the variable might be initialized incorrectly.  (This was a regression introduced in ORCA/C 2.3.0 B1.)
+
+(Steve Magoun)

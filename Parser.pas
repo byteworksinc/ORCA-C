@@ -2619,7 +2619,7 @@ var
                         end; {else}
                   end {if}
                else begin
-                  tp := Subscript(tree);
+                  etype := Subscript(tree);
                   if offset > 0 then
                      iPtr^.pPlus := true
                   else begin
@@ -2631,7 +2631,7 @@ var
                end {else if}
             else if kind in [dotch,uasterisk] then begin
                iPtr^.isName := true;
-               tp := Subscript(tree);
+               etype := Subscript(tree);
                if offset > 0 then
                   iPtr^.pPlus := true
                else begin

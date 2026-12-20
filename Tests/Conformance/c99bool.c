@@ -93,8 +93,10 @@ int main(void) {
         static _Bool b5 = 0.0001;
         static _Bool b6 = -0.0;
         static _Bool b7 = &main;
-        
-        if (b1 != 1 || b2 != 1 || b3 != 0 || b4 != 1 || b5 != 1 || b6 != 0 || b7 != 1)
+        static struct { int x; } s2;
+        static _Bool b8 = &s2.x;
+
+        if (b1 != 1 || b2 != 1 || b3 != 0 || b4 != 1 || b5 != 1 || b6 != 0 || b7 != 1 || b8 != 1)
                 goto Fail;
 
         printf ("Passed Conformance Test c99bool\n");
