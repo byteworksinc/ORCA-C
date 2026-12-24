@@ -1669,7 +1669,10 @@ var
                      end {if m_brl}
                   else if npeep[ns+1].opcode = m_bra then begin
                      operand := npeep[ns+1].operand;
-                     Remove(ns+1); Remove(ns+1);
+                     {Other branches may still target the label.}
+                     if (npeep[ns+2].flags & labelUsedOnce) <> 0 then
+                        Remove(ns+2);
+                     Remove(ns+1);
                      if opcode = m_bcs then
                         opcode := m_bcc
                      else if opcode = m_beq then
