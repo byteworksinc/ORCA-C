@@ -719,3 +719,7 @@ In ORCA/C, the floating-point control modes include the rounding direction, roun
 20. If a global or static variable was initialized with an expression designating the address of an array element or struct/union member, and either the variable being initialized had type _Bool or the address expression had type _Bool*, the variable might be initialized incorrectly.  (This was a regression introduced in ORCA/C 2.3.0 B1.)
 
 (Steve Magoun)
+
+21. Native code peephole optimization could corrupt branch instructions in certain obscure circumstances.  This could lead to misbehavior such as crashes or hangs, or in certain cases it could cause the linker to report a "Relative address out of range" error.
+
+(Steve Magoun)

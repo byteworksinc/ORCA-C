@@ -1649,27 +1649,12 @@ var
          m_bcs,m_beq,m_bne,m_bmi,m_bpl,m_bcc:
             if npeep[ns+2].opcode = d_lab then begin
                if npeep[ns+2].operand = operand then
-                  if npeep[ns+1].opcode = m_brl then begin
-                     if Short(ns,npeep[ns+1].operand) then begin
-                        operand := npeep[ns+1].operand;
-                        Remove(ns+1);
-                        if opcode = m_bcs then
-                           opcode := m_bcc
-                        else if opcode = m_beq then
-                           opcode := m_bne
-                        else if opcode = m_bne then
-                           opcode := m_beq
-                        else if opcode = m_bmi then
-                           opcode := m_bpl
-                        else if opcode = m_bcc then
-                           opcode := m_bcs
-                        else
-                           opcode := m_bmi;
-                        end; {if}
-                     end {if m_brl}
-                  else if npeep[ns+1].opcode = m_bra then begin
+                  if ((npeep[ns+1].opcode = m_brl)
+                        and Short(ns,npeep[ns+1].operand))
+                     or (npeep[ns+1].opcode = m_bra)
+                     then begin
                      operand := npeep[ns+1].operand;
-                     Remove(ns+1); Remove(ns+1);
+                     Remove(ns+1);
                      if opcode = m_bcs then
                         opcode := m_bcc
                      else if opcode = m_beq then
@@ -1682,7 +1667,7 @@ var
                         opcode := m_bcs
                      else
                         opcode := m_bmi;
-                     end {else if m_bra}
+                     end {if}
                   else if npeep[ns+3].opcode in [m_bra,m_brl] then
                      if Short(ns,npeep[ns+3].operand) then begin
                         operand := npeep[ns+3].operand;
